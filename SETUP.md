@@ -55,3 +55,9 @@ The functions now live in `supabase/functions/<name>/index.ts`, which is the fol
 3. **Your pictures:** see `images/README.txt` for the exact file names. Upload to the `images` folder in GitHub. Until then the site shows flags from the web and hides empty category image areas.
 4. **Hot Alerts:** Dashboard → "Post a Hot Alert". It shows at the top of the site and leaves the strip when its time is up.
 5. In `site-config.js`: set `agencyLicence` to your real licence number to show a licence badge in the footer (leave it empty to show none).
+
+## Photo + caption posts (Dashboard → Quick Post)
+- Upload 3 changed files to GitHub: `jobs.js`, `dashboard.js`, `polish.css`. No new SQL is needed if you already ran `supabase-setup.sql`.
+- On your phone: log in to the Dashboard, open **Quick Post**, take or choose a photo, type a caption, press **Post to site**.
+- No signal? The post is kept on the phone and publishes by itself when you are back online (keep the Dashboard page open or reopen it).
+- Photo posts appear in the job list with the picture on the card; tapping opens the full poster, your caption and the CV form.

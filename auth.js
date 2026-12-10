@@ -16,6 +16,13 @@ function clearMsg() {
   authMsg.textContent = '';
 }
 
+
+// ---- button states: spinner -> green tick / red cross ----
+function btnLoading(btn, text) { btn.disabled = true; btn.classList.remove('is-ok', 'is-err'); btn.innerHTML = '<span class="btn-spin"></span>' + text; }
+function btnOk(btn, text, reset) { btn.classList.add('is-ok'); btn.innerHTML = '<i class="fas fa-check-circle"></i> ' + text; setTimeout(() => btnReset(btn, reset), 3500); }
+function btnErr(btn, text, reset) { btn.classList.add('is-err'); btn.innerHTML = '<i class="fas fa-times-circle"></i> ' + text; setTimeout(() => btnReset(btn, reset), 3000); }
+function btnReset(btn, text) { btn.disabled = false; btn.classList.remove('is-ok', 'is-err'); btn.textContent = text; }
+
 // ---- validation helpers ----
 function isValidEmail(value) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim());
@@ -104,14 +111,20 @@ signupPasswordInput.addEventListener('input', () => {
   signupPasswordInput.classList.toggle('field-invalid', false); // don't red-flag mid-typing, just show checklist
 });
 
+const authTitle = document.getElementById('authTitle');
+const authSub = document.getElementById('authSub');
 tabLogin.addEventListener('click', () => {
   tabLogin.classList.add('active'); tabSignup.classList.remove('active');
   loginForm.classList.add('active'); signupForm.classList.remove('active');
+  authTitle.textContent = 'Welcome back';
+  authSub.textContent = 'Log in to your portal. Job seekers, employers & staff.';
   clearMsg();
 });
 tabSignup.addEventListener('click', () => {
   tabSignup.classList.add('active'); tabLogin.classList.remove('active');
   signupForm.classList.add('active'); loginForm.classList.remove('active');
+  authTitle.textContent = 'Create your account';
+  authSub.textContent = 'Takes about a minute. Free for job seekers.';
   clearMsg();
 });
 
@@ -127,10 +140,18 @@ document.querySelectorAll('.role-option').forEach(opt => {
   });
 });
 
+// ---- where to go after login: ?next=index.html?job=ID (same-site pages only) ----
+const _qs = new URLSearchParams(window.location.search);
+function safeNext() {
+  const n = _qs.get('next');
+  return n && /^[A-Za-z0-9_-]+\.html(\?[A-Za-z0-9_=&%.-]*)?(#[A-Za-z0-9_-]*)?$/.test(n) ? n : null;
+}
+if (_qs.get('tab') === 'signup') tabSignup.click();
+
 // ---- redirect if already logged in ----
 (async () => {
   const { data: { session } } = await supabaseClient.auth.getSession();
-  if (session) window.location.href = 'dashboard.html';
+  if (session) window.location.href = safeNext() || 'dashboard.html';
 })();
 
 // ---- login ----
@@ -158,7 +179,7 @@ loginForm.addEventListener('submit', async (e) => {
     btn.disabled = false; btn.textContent = 'Log In';
     return;
   }
-  window.location.href = 'dashboard.html';
+  window.location.href = safeNext() || 'dashboard.html';
 });
 
 // ---- signup ----
@@ -166,7 +187,7 @@ signupForm.addEventListener('submit', async (e) => {
   e.preventDefault();
   clearMsg();
   const btn = document.getElementById('signupBtn');
-  btn.disabled = true; btn.textContent = 'Creating account...';
+  btnLoading(btn, 'Creating account...');
 
   const email = document.getElementById('signupEmail').value.trim();
   const password = document.getElementById('signupPassword').value;
@@ -179,26 +200,26 @@ signupForm.addEventListener('submit', async (e) => {
 
   if (!privacy_accepted) {
     showMsg('Please accept the Privacy Policy to continue.', 'error');
-    btn.disabled = false; btn.textContent = 'Create Account';
+    btnErr(btn, 'Could not sign up', 'Create Account');
     return;
   }
 
   if (!isValidEmail(email)) {
     showMsg('Please enter a valid email address.', 'error');
-    btn.disabled = false; btn.textContent = 'Create Account';
+    btnErr(btn, 'Could not sign up', 'Create Account');
     return;
   }
 
   if (phone && !isValidPhone(phone)) {
     showMsg('Please enter a valid phone number.', 'error');
-    btn.disabled = false; btn.textContent = 'Create Account';
+    btnErr(btn, 'Could not sign up', 'Create Account');
     return;
   }
 
   if (!passwordIsStrong(password)) {
     showMsg('Your password does not meet all the requirements shown below the password field.', 'error');
     pwChecklist.classList.add('show');
-    btn.disabled = false; btn.textContent = 'Create Account';
+    btnErr(btn, 'Could not sign up', 'Create Account');
     return;
   }
 
@@ -215,7 +236,7 @@ signupForm.addEventListener('submit', async (e) => {
 
   if (error) {
     showMsg(error.message, 'error');
-    btn.disabled = false; btn.textContent = 'Create Account';
+    btnErr(btn, 'Could not sign up', 'Create Account');
     return;
   }
 
@@ -224,5 +245,68 @@ signupForm.addEventListener('submit', async (e) => {
   } else {
     showMsg('Account created! Check your email to confirm, then log in.', 'success');
   }
-  btn.disabled = false; btn.textContent = 'Create Account';
+  btnOk(btn, 'Account created', 'Create Account');
 });
+
+
+// ---- social icons (configured in site-config.js > SITE_CONFIG.social) ----
+(function renderSocial() {
+  const list = (typeof SITE_CONFIG !== 'undefined' && Array.isArray(SITE_CONFIG.social)) ? SITE_CONFIG.social : [];
+  const safeUrl = (u) => /^https?:\/\//i.test(u);
+  document.querySelectorAll('[data-social]').forEach(row => {
+    list.filter(s => s.url && safeUrl(s.url)).forEach(s => {
+      const link = document.createElement('a');
+      link.href = s.url; link.target = '_blank'; link.rel = 'noopener noreferrer';
+      link.setAttribute('aria-label', s.name); link.title = s.name;
+      if (s.img) {
+        const img = document.createElement('img');
+        img.src = s.img; img.alt = s.name;
+        img.addEventListener('error', () => { link.innerHTML = '<i class="' + s.icon + '"></i>'; }); // fall back to built-in icon
+        link.appendChild(img);
+      } else {
+        link.innerHTML = '<i class="' + s.icon + '"></i>';
+      }
+      row.appendChild(link);
+    });
+    if (!row.children.length) { const box = row.closest('.brand-foot, .mobile-social'); if (box) box.style.display = 'none'; }
+  });
+})();
+
+// ---- Google sign-in ----
+async function googleSignIn(btn, fromSignup) {
+  clearMsg();
+  if (fromSignup) {
+    if (selectedRole === 'employer') {
+      showMsg('Employer accounts need a company name and admin approval, so please sign up with email below. Google sign-in is for job seekers.', 'error');
+      return;
+    }
+    if (!document.getElementById('signupPrivacy').checked) {
+      showMsg('Please tick the Privacy Policy box before continuing with Google.', 'error');
+      return;
+    }
+  }
+  const original = btn.innerHTML;
+  btn.disabled = true;
+  btn.querySelector('span').textContent = 'Opening Google...';
+  let error = null;
+  try {
+    ({ error } = await supabaseClient.auth.signInWithOAuth({
+      provider: 'google',
+      options: { redirectTo: window.location.origin + (safeNext() ? '/login.html?next=' + encodeURIComponent(safeNext()) : '/dashboard.html') },
+    }));
+  } catch (e) { console.error(e); error = { message: 'Could not reach Google sign-in. Please refresh and try again.' }; }
+  if (error) {
+    showMsg(error.message, 'error');
+    btn.disabled = false; btn.innerHTML = original;
+  }
+  // on success the browser is redirected to Google, then back to the dashboard
+}
+document.getElementById('googleBtnLogin').addEventListener('click', (e) => googleSignIn(e.currentTarget, false));
+document.getElementById('googleBtnSignup').addEventListener('click', (e) => googleSignIn(e.currentTarget, true));
+
+// ---- show errors Google/Supabase send back in the URL (e.g. user cancelled) ----
+(function showOAuthError() {
+  const params = new URLSearchParams(window.location.search + '&' + window.location.hash.replace(/^#/, ''));
+  const desc = params.get('error_description');
+  if (desc) showMsg(desc.replace(/\+/g, ' '), 'error');
+})();
