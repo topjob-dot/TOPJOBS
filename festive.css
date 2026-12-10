@@ -1,0 +1,306 @@
+/* =====================================================================
+   festive.css  (load LAST, after ripple.css)
+   Christmas theme for TOPJOBSEEKERS
+   1. Red palette   2. Loader with Christmas tree   3. Navbar lights
+   4. Hero snow     5. Red sections / footer        6. Liquid-glass job card buttons
+   7. Waving "Submit your CV" hand                  8. Gift box (bottom left)
+   Button colours and sizes are NOT changed anywhere in this file.
+   ===================================================================== */
+
+/* ---------- 1. Palette (blue button colour --blue is left alone) ---------- */
+:root {
+  --xm-deep: #3b0610;
+  --xm-wine: #5a0b18;
+  --xm-red: #b3122a;
+  --xm-holly: #d62839;
+  --xm-pine: #1f6b4a;
+  --xm-blush: #fff4f1;
+  --navy: #5a0b18;
+  --blue-light: #ffe8e5;
+  --blue-pale: #fff6f4;
+  --border: #f0d9d6;
+  --shadow: 0 4px 24px rgba(90, 11, 24, .09);
+  --shadow-lg: 0 14px 40px rgba(90, 11, 24, .18);
+}
+
+/* ---------- 2. Loader: cranberry screen, twinkling Christmas tree, snow ---------- */
+#pageLoader.xmas {
+  background: radial-gradient(120% 90% at 50% 20%, #8d1226 0%, #5a0b18 52%, #2c040c 100%);
+  gap: 14px;
+  overflow: hidden;
+}
+#pageLoader.xmas .ld-snow {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+}
+#pageLoader.xmas .ld-snow::before {
+  content: ""; position: absolute; left: 0; right: 0; top: -260px; bottom: 0;
+  background-image:
+    radial-gradient(2.5px 2.5px at 30px 40px, #fff, transparent),
+    radial-gradient(2px 2px at 110px 150px, rgba(255, 255, 255, .85), transparent),
+    radial-gradient(3px 3px at 190px 80px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 240px 210px, rgba(255, 255, 255, .7), transparent),
+    radial-gradient(2px 2px at 70px 230px, rgba(255, 255, 255, .8), transparent);
+  background-size: 260px 260px;
+  animation: xmSnow 8s linear infinite;
+}
+@keyframes xmSnow { to { transform: translateY(260px); } }
+
+#pageLoader .ld-tree { position: relative; z-index: 1; width: 118px; height: auto; overflow: visible; filter: drop-shadow(0 10px 22px rgba(0, 0, 0, .4)); animation: xmSway 3.2s ease-in-out infinite; transform-origin: 50% 100%; }
+@keyframes xmSway { 0%, 100% { transform: rotate(-1.2deg); } 50% { transform: rotate(1.2deg); } }
+#pageLoader .ld-tree .lt { animation: xmTwinkle 1.3s ease-in-out infinite alternate; animation-delay: calc(var(--d, 0) * .17s); }
+@keyframes xmTwinkle { from { opacity: .25; } to { opacity: 1; } }
+#pageLoader .ld-tree .star { transform-box: fill-box; transform-origin: center; animation: xmStar 1.8s ease-in-out infinite; }
+@keyframes xmStar { 0%, 100% { transform: scale(1) rotate(0); filter: drop-shadow(0 0 3px #ffd36b); } 50% { transform: scale(1.18) rotate(8deg); filter: drop-shadow(0 0 9px #ffd36b); } }
+
+#pageLoader.xmas .ld-brand { position: relative; z-index: 1; animation: none; margin-top: 4px; }
+#pageLoader.xmas .ld-brand span { color: #ffd36b; }
+#pageLoader .ld-greet { position: relative; z-index: 1; font: 600 12.5px/1 var(--font, sans-serif); letter-spacing: .6px; color: rgba(255, 255, 255, .72); }
+#pageLoader .ld-bar { position: relative; z-index: 1; width: 132px; height: 4px; border-radius: 4px; background: rgba(255, 255, 255, .16); overflow: hidden; }
+#pageLoader .ld-bar::after { content: ""; position: absolute; inset: 0; width: 45%; border-radius: 4px; background: linear-gradient(90deg, #ffd36b, #fff, #ff7a89); animation: xmBar 1.15s ease-in-out infinite; }
+@keyframes xmBar { 0% { transform: translateX(-100%); } 100% { transform: translateX(230%); } }
+
+/* ---------- 3. String of lights under the navbar ---------- */
+.navbar::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -9px; height: 14px; pointer-events: none;
+  background-image:
+    radial-gradient(circle at 12px 7px, #fff 0 1px, #ff4d5e 1.8px 3.4px, rgba(255, 77, 94, .35) 4px, transparent 8px),
+    radial-gradient(circle at 40px 7px, #fff 0 1px, #ffd36b 1.8px 3.4px, rgba(255, 211, 107, .35) 4px, transparent 8px),
+    radial-gradient(circle at 68px 7px, #fff 0 1px, #5fd08f 1.8px 3.4px, rgba(95, 208, 143, .32) 4px, transparent 8px),
+    radial-gradient(circle at 96px 7px, #fff 0 1px, #ffffff 1.8px 3.4px, rgba(255, 255, 255, .3) 4px, transparent 8px);
+  background-size: 112px 14px; background-repeat: repeat-x;
+  animation: xmBulbs 2.2s ease-in-out infinite alternate;
+}
+@keyframes xmBulbs { from { opacity: .55; } to { opacity: 1; } }
+.navbar.scrolled { background: rgba(59, 6, 16, .96); }
+
+/* ---------- 4. Hero: red gradient + gentle snow ---------- */
+.hero { background: linear-gradient(135deg, #2c040c 0%, #7a0e20 48%, #b3122a 100%); }
+.shape-1 { background: radial-gradient(circle, rgba(255, 120, 130, .22) 0%, transparent 70%); }
+.shape-2 { background: radial-gradient(circle, rgba(255, 211, 107, .14) 0%, transparent 70%); }
+.hero-wave path { fill: var(--xm-blush); }
+.hero-bg-shapes { overflow: hidden; }
+.hero-bg-shapes::before, .hero-bg-shapes::after {
+  content: ""; position: absolute; left: 0; right: 0; top: -300px; bottom: 0; pointer-events: none;
+}
+.hero-bg-shapes::before {
+  background-image:
+    radial-gradient(2.5px 2.5px at 40px 60px, rgba(255, 255, 255, .95), transparent),
+    radial-gradient(2px 2px at 170px 190px, rgba(255, 255, 255, .8), transparent),
+    radial-gradient(3px 3px at 250px 20px, rgba(255, 255, 255, .9), transparent),
+    radial-gradient(2px 2px at 100px 260px, rgba(255, 255, 255, .7), transparent);
+  background-size: 300px 300px; animation: xmSnowHero 16s linear infinite;
+}
+.hero-bg-shapes::after {
+  background-image:
+    radial-gradient(1.6px 1.6px at 80px 110px, rgba(255, 255, 255, .7), transparent),
+    radial-gradient(1.6px 1.6px at 210px 40px, rgba(255, 255, 255, .6), transparent),
+    radial-gradient(2px 2px at 140px 240px, rgba(255, 255, 255, .65), transparent);
+  background-size: 300px 300px; animation: xmSnowHero 26s linear infinite; background-position: 120px 60px;
+}
+@keyframes xmSnowHero { to { transform: translateY(300px); } }
+
+/* ---------- 5. Red touches across the page ---------- */
+.section-eyebrow { color: #a3122a; background: #ffe3e0; }
+.section-eyebrow.light { color: #ffd36b; background: rgba(255, 211, 107, .16); }
+.highlight { color: var(--xm-red); }
+.hero .highlight { color: #ffd36b; }
+
+.rain-strip { background: radial-gradient(120% 140% at 50% 0%, #b3122a 0%, #7a0e20 55%, #3b0610 100%); }
+
+.jobs-section, .employers-section { background: var(--xm-blush) !important; }
+.cv-section { background: linear-gradient(135deg, #2c040c 0%, #7a0e20 100%) !important; }
+
+.job-card::before { background: repeating-linear-gradient(115deg, #d62839 0 10px, #fff 10px 20px); height: 4px; }
+.job-card:hover { border-color: var(--xm-holly); }
+.cat-chip { background: #ffe8e5; border-color: rgba(179, 18, 42, .25); }
+.cat-chip:hover { border-color: var(--xm-red); }
+
+.footer { background: var(--xm-wine); position: relative; }
+.footer::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 7px;
+  background: repeating-linear-gradient(135deg, #d62839 0 12px, #fff 12px 24px);
+}
+
+html[data-theme="dark"] .jobs-section, html[data-theme="dark"] .employers-section { background: #14070c !important; }
+html[data-theme="dark"] .cat-chip { background: #2a0e16; border-color: #4a1a26; }
+html[data-theme="dark"] .section-eyebrow { color: #ff9aa5; background: rgba(214, 40, 57, .16); }
+html[data-theme="dark"] .hero-wave path { fill: #060f22; }
+
+/* ---------- 6. Liquid-glass "View & Apply" button on job cards ----------
+   Same blue, same size. Only glossy layers are added on top. */
+.job-card .btn-apply {
+  position: relative; overflow: hidden; isolation: isolate;
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, .16) 0%, rgba(255, 255, 255, .03) 48%, rgba(255, 255, 255, 0) 52%, rgba(255, 255, 255, .12) 100%);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, .7),
+    inset 0 -2px 3px rgba(255, 255, 255, .22),
+    inset 1px 0 2px rgba(255, 255, 255, .2),
+    inset -1px 0 2px rgba(255, 255, 255, .2),
+    inset 0 0 0 1px rgba(255, 255, 255, .3),
+    0 8px 18px -6px rgba(6, 31, 69, .55),
+    0 2px 4px rgba(6, 31, 69, .25);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .28);
+  transition: box-shadow .35s ease;
+}
+/* glossy lens along the top edge */
+.job-card .btn-apply::after {
+  content: ""; position: absolute; z-index: -1; left: 9%; right: 9%; top: 2px; height: 44%;
+  border-radius: 100px; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .45), rgba(255, 255, 255, .03));
+  transition: opacity .3s ease, transform .35s ease;
+}
+/* moving sheen: sweeps across now and then, and on hover */
+.job-card .btn-apply::before {
+  content: ""; position: absolute; z-index: -1; top: -25%; bottom: -25%; left: -55%; width: 40%; pointer-events: none;
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, .55) 50%, rgba(255, 255, 255, 0) 100%);
+  filter: blur(2px); transform: translateX(0) skewX(-18deg);
+  animation: xmSheen 7s ease-in-out infinite;
+}
+.job-card:nth-child(3n+2) .btn-apply::before { animation-delay: -2.4s; }
+.job-card:nth-child(3n) .btn-apply::before { animation-delay: -4.7s; }
+@keyframes xmSheen {
+  0%, 72%, 100% { transform: translateX(0) skewX(-18deg); opacity: 0; }
+  76% { opacity: 1; }
+  92% { transform: translateX(420%) skewX(-18deg); opacity: 1; }
+  93% { opacity: 0; }
+}
+.job-card:hover .btn-apply, .job-card:focus-visible .btn-apply {
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, .85),
+    inset 0 -3px 5px rgba(255, 255, 255, .28),
+    inset 1px 0 3px rgba(255, 255, 255, .28),
+    inset -1px 0 3px rgba(255, 255, 255, .28),
+    inset 0 0 0 1px rgba(255, 255, 255, .38),
+    0 12px 22px -6px rgba(6, 31, 69, .6),
+    0 2px 4px rgba(6, 31, 69, .25);
+}
+.job-card:hover .btn-apply::after, .job-card:focus-visible .btn-apply::after { transform: translateY(1px) scaleY(1.08); }
+.job-card:hover .btn-apply::before, .job-card:focus-visible .btn-apply::before { animation: xmSheenHover 1s cubic-bezier(.3, .7, .2, 1) 1; }
+@keyframes xmSheenHover {
+  0% { transform: translateX(0) skewX(-18deg); opacity: 1; }
+  100% { transform: translateX(420%) skewX(-18deg); opacity: 1; }
+}
+.job-card .btn-apply i { transition: transform .3s ease; }
+.job-card:hover .btn-apply i { transform: translateX(3px); }
+
+/* ---------- 7. Waving hand + "Submit your CV" message ---------- */
+.xm-wave { position: fixed; right: 17px; bottom: 92px; z-index: 1250; width: 52px; height: 52px; opacity: 0; transform: scale(.3); pointer-events: none; transition: opacity .5s ease, transform .6s cubic-bezier(.34, 1.56, .64, 1); }
+.xm-wave.on { opacity: 1; transform: none; pointer-events: auto; }
+.xm-wave.away { opacity: 0; transform: scale(.6); pointer-events: none; }
+
+.xm-wave-orb {
+  position: absolute; inset: 0; display: grid; place-items: center; border-radius: 50%; text-decoration: none;
+  background:
+    radial-gradient(circle at 30% 24%, rgba(255, 255, 255, .8) 0%, rgba(255, 255, 255, .2) 34%, rgba(255, 255, 255, 0) 56%),
+    linear-gradient(145deg, rgba(226, 50, 70, .62), rgba(110, 10, 30, .72));
+  -webkit-backdrop-filter: blur(10px) saturate(1.7); backdrop-filter: blur(10px) saturate(1.7);
+  border: 1px solid rgba(255, 255, 255, .6);
+  box-shadow: inset 0 2px 3px rgba(255, 255, 255, .85), inset 0 -7px 11px rgba(255, 255, 255, .16), 0 10px 24px rgba(120, 10, 30, .42);
+  -webkit-tap-highlight-color: transparent;
+}
+.xm-wave-orb:active { opacity: 1 !important; transform: scale(.94); }
+.xm-hand { font-size: 25px; line-height: 1; display: block; transform-origin: 70% 82%; animation: xmWaveHand 2.8s ease-in-out infinite; filter: drop-shadow(0 2px 2px rgba(80, 0, 10, .35)); }
+@keyframes xmWaveHand {
+  0%, 62%, 100% { transform: rotate(0); }
+  10% { transform: rotate(16deg); } 20% { transform: rotate(-9deg); } 30% { transform: rotate(16deg); }
+  40% { transform: rotate(-6deg); } 50% { transform: rotate(11deg); }
+}
+/* water ripples */
+.xm-rip { position: absolute; inset: 0; border-radius: 50%; pointer-events: none; border: 1.5px solid rgba(214, 40, 57, .55); box-shadow: 0 0 0 1px rgba(255, 255, 255, .55), inset 0 0 8px rgba(255, 255, 255, .45); opacity: 0; animation: xmRipple 3s ease-out infinite; }
+.xm-rip.r2 { animation-delay: 1s; }
+.xm-rip.r3 { animation-delay: 2s; }
+@keyframes xmRipple { 0% { transform: scale(1); opacity: .85; } 100% { transform: scale(2.3); opacity: 0; } }
+
+.xm-wave-msg {
+  position: absolute; right: 62px; bottom: 6px; display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; text-decoration: none;
+  padding: 10px 15px; border-radius: 100px;
+  font: 700 13px/1 var(--font-display, sans-serif); color: #9d0f26;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .86), rgba(255, 238, 236, .66));
+  -webkit-backdrop-filter: blur(12px) saturate(1.8); backdrop-filter: blur(12px) saturate(1.8);
+  border: 1px solid rgba(255, 255, 255, .95);
+  box-shadow: inset 0 1px 1px #fff, inset 0 -3px 6px rgba(214, 40, 57, .1), 0 10px 26px rgba(120, 10, 30, .26);
+  opacity: 0; transform: translateX(16px) scale(.35); transform-origin: right center; pointer-events: none;
+  transition: opacity .3s ease, transform .5s cubic-bezier(.34, 1.56, .64, 1);
+}
+.xm-wave-msg.show { opacity: 1; transform: none; pointer-events: auto; }
+.xm-wave-msg i { font-size: 11px; }
+html[data-theme="dark"] .xm-wave-msg { color: #ffd9de; background: linear-gradient(180deg, rgba(70, 14, 26, .88), rgba(40, 8, 16, .75)); border-color: rgba(255, 255, 255, .2); }
+
+/* ---------- 8. Gift box (bottom left) ---------- */
+.xt-pop { bottom: 92px !important; }
+.xm-gift { position: fixed; left: 14px; bottom: 18px; z-index: 1250; width: 62px; height: 62px; }
+.xm-gift-btn {
+  position: relative; width: 62px; height: 62px; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 50%;
+  -webkit-tap-highlight-color: transparent;
+}
+.xm-gift:not(.on) .xm-gift-btn { opacity: 0; visibility: hidden; transform: translateY(120px) scale(.4); }
+.xm-gift.on .xm-gift-btn { animation: xmGiftPop .9s cubic-bezier(.34, 1.56, .64, 1) backwards; }
+@keyframes xmGiftPop { 0% { transform: translateY(120px) scale(.4); opacity: 0; } 60% { opacity: 1; } 100% { transform: none; opacity: 1; } }
+.xm-gift-btn:not(:disabled):hover, .xm-gift-btn:not(:disabled):active { filter: none; box-shadow: none; }
+.xm-gift-btn:not(:disabled):hover { transform: translateY(-2px); }
+.xm-gift-btn:not(:disabled):active { transform: scale(.94); }
+.xm-gift-btn:focus-visible { outline: 3px solid #ffd36b; outline-offset: 3px; }
+.xm-gift-svg { width: 100%; height: 100%; display: block; overflow: visible; filter: drop-shadow(0 8px 10px rgba(90, 11, 24, .35)); }
+.xm-gift-lid { transform-box: fill-box; transform-origin: 10% 100%; transition: transform .45s cubic-bezier(.34, 1.56, .64, 1); }
+.xm-gift.wiggle .xm-gift-svg { animation: xmGiftWiggle 1s ease-in-out 1; transform-origin: 50% 100%; }
+.xm-gift.wiggle .xm-gift-lid { animation: xmLidHop 1s ease-in-out 1; }
+@keyframes xmGiftWiggle { 0%, 100% { transform: rotate(0); } 15% { transform: rotate(-8deg); } 35% { transform: rotate(7deg); } 55% { transform: rotate(-5deg); } 75% { transform: rotate(3deg); } }
+@keyframes xmLidHop { 0%, 100% { transform: translateY(0); } 20% { transform: translateY(-5px) rotate(-5deg); } 45% { transform: translateY(0); } }
+.xm-gift.open .xm-gift-lid { transform: translate(-3px, -9px) rotate(-24deg); }
+.xm-gift-dot { position: absolute; top: 2px; right: 2px; width: 14px; height: 14px; border-radius: 50%; background: #ffd36b; border: 2px solid #fff; box-shadow: 0 0 0 0 rgba(255, 211, 107, .7); animation: xmDot 1.8s ease-out infinite; }
+@keyframes xmDot { 0% { box-shadow: 0 0 0 0 rgba(255, 211, 107, .75); } 100% { box-shadow: 0 0 0 11px rgba(255, 211, 107, 0); } }
+.xm-gift.seen .xm-gift-dot { display: none; }
+
+/* confetti burst when the box opens */
+.xm-confetti { position: absolute; left: 50%; top: 30%; width: 7px; height: 11px; border-radius: 2px; pointer-events: none; opacity: 0; background: var(--c, #ffd36b); }
+.xm-gift.burst .xm-confetti { animation: xmConfetti .9s ease-out forwards; animation-delay: calc(var(--i) * 25ms); }
+@keyframes xmConfetti {
+  0% { opacity: 1; transform: translate(0, 0) rotate(0); }
+  100% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--r)); }
+}
+
+.xm-gift-card {
+  position: absolute; left: 0; bottom: 76px; width: min(300px, calc(100vw - 28px)); padding: 18px 18px 16px;
+  border-radius: 22px; text-align: left; color: #4a0a15;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .9), rgba(255, 240, 238, .78));
+  -webkit-backdrop-filter: blur(14px) saturate(1.8); backdrop-filter: blur(14px) saturate(1.8);
+  border: 1px solid rgba(255, 255, 255, .95);
+  box-shadow: inset 0 1px 1px #fff, 0 18px 44px rgba(90, 11, 24, .35);
+  opacity: 0; visibility: hidden; transform: translateY(14px) scale(.7); transform-origin: 14% 100%;
+  transition: opacity .25s ease, transform .5s cubic-bezier(.34, 1.56, .64, 1), visibility 0s linear .5s;
+}
+.xm-gift.open .xm-gift-card { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.xm-gift-card::before { content: ""; position: absolute; left: 18px; right: 18px; top: 0; height: 4px; border-radius: 0 0 6px 6px; background: repeating-linear-gradient(115deg, #d62839 0 9px, #fff 9px 18px); }
+.xm-gift-card h3 { margin: 4px 26px 8px 0; font-size: 17px; line-height: 1.3; color: #7a0e20; }
+.xm-gift-card p { margin: 0 0 14px; font-size: 14px; line-height: 1.55; color: #5b3a40; }
+.xm-gift-x { position: absolute; top: 9px; right: 10px; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: rgba(179, 18, 42, .08); color: #7a0e20; font-size: 19px; line-height: 1; cursor: pointer; }
+.xm-gift-x:not(:disabled):hover, .xm-gift-x:not(:disabled):active { transform: none; filter: none; box-shadow: none; background: rgba(179, 18, 42, .16); }
+.xm-gift-cta {
+  position: relative; overflow: hidden; isolation: isolate; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none;
+  padding: 12px 16px; border-radius: 100px; font: 700 14px/1 var(--font-display, sans-serif); color: #fff;
+  background-color: #b3122a;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, .22) 0%, rgba(255, 255, 255, .04) 48%, rgba(255, 255, 255, 0) 52%, rgba(255, 255, 255, .12) 100%);
+  box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, .7), inset 0 -2px 3px rgba(255, 255, 255, .2), inset 0 0 0 1px rgba(255, 255, 255, .3), 0 8px 18px -6px rgba(120, 10, 30, .6);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .3);
+}
+.xm-gift-cta::after { content: ""; position: absolute; z-index: -1; left: 9%; right: 9%; top: 2px; height: 44%; border-radius: 100px; background: linear-gradient(180deg, rgba(255, 255, 255, .42), rgba(255, 255, 255, .03)); }
+html[data-theme="dark"] .xm-gift-card { background: linear-gradient(180deg, rgba(58, 12, 22, .92), rgba(34, 7, 14, .86)); border-color: rgba(255, 255, 255, .16); color: #ffe5e8; }
+html[data-theme="dark"] .xm-gift-card h3 { color: #ffb3bd; }
+html[data-theme="dark"] .xm-gift-card p { color: #e3bcc2; }
+html[data-theme="dark"] .xm-gift-x { color: #ffd9de; background: rgba(255, 255, 255, .1); }
+
+@media (max-width: 480px) {
+  .xm-wave { right: 17px; bottom: 90px; }
+  .xm-wave-msg { font-size: 12.5px; padding: 9px 13px; }
+}
+
+/* ---------- Reduced motion: keep the look, drop the movement ---------- */
+@media (prefers-reduced-motion: reduce) {
+  #pageLoader .ld-tree, #pageLoader .ld-tree .star, #pageLoader.xmas .ld-snow::before, #pageLoader .ld-bar::after,
+  .hero-bg-shapes::before, .hero-bg-shapes::after, .navbar::after,
+  .xm-hand, .xm-rip, .xm-gift-dot, .job-card .btn-apply::before { animation: none !important; }
+  .xm-rip { display: none; }
+  .xm-wave, .xm-wave-msg, .xm-gift-card, .xm-gift-lid { transition-duration: .01s !important; }
+  .xm-gift.on .xm-gift-btn { animation: none; }
+}
